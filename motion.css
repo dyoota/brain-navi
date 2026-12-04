@@ -1,0 +1,68 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .card {
+    transition: background-color 160ms ease, border-color 160ms ease,
+      transform 280ms var(--motion-spring), box-shadow 280ms var(--motion-spring);
+  }
+
+  .buy {
+    transition: background-color 160ms ease,
+      transform 280ms var(--motion-spring), box-shadow 280ms var(--motion-spring);
+    transform-origin: center;
+  }
+
+  @media (hover: hover) {
+    .card:hover,
+    .buy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    }
+
+    .buy:hover,
+    .buy.motion-cta-entered:hover {
+      animation: motion-cta-hover 420ms var(--motion-spring);
+    }
+  }
+
+  .card:active,
+  .buy:active {
+    transform: scale(0.97);
+  }
+
+  .motion-js .motion-reveal {
+    transition: background-color 160ms ease, border-color 160ms ease,
+      transform 280ms var(--motion-spring), box-shadow 280ms var(--motion-spring),
+      opacity 360ms ease var(--motion-delay, 0ms),
+      translate 360ms ease var(--motion-delay, 0ms);
+  }
+
+  .motion-js .motion-reveal:not(.motion-revealed):not(:focus-within) {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  .motion-js .motion-reveal:focus-within {
+    transition-delay: 0ms;
+    transition-duration: 160ms, 160ms, 280ms, 280ms, 0ms, 0ms;
+  }
+
+  .buy.motion-cta-entered {
+    animation: motion-cta-enter 420ms var(--motion-spring) var(--motion-delay, 0ms);
+  }
+
+  /* Distinct names let hover start its own pulse after the entrance. */
+  @keyframes motion-cta-enter {
+    0%, 100% { scale: 1; }
+    45% { scale: 1.06; }
+    75% { scale: 0.98; }
+  }
+
+  @keyframes motion-cta-hover {
+    0%, 100% { scale: 1; }
+    45% { scale: 1.06; }
+    75% { scale: 0.98; }
+  }
+}
