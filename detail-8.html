@@ -7,133 +7,177 @@
 <meta name="description" content="note×Claude Code全自動マネタイズの選定理由と、Brain販売ページの記載に基づく教材概要。アフィリエイト広告を含みます。">
 <link rel="icon" href="aoashi-icon-goma.png">
 <style>
+  /* v30: design language of redesign-v1 (tokens from vercel.com/templates, see redesign-v1/copied-elements.md) */
   :root {
-    color-scheme: dark;
-    --paper: #08090a;
-    --card: #0f1011;
-    --raised: #141516;
-    --ink: #f7f8f8;
-    --body: #d0d6e0;
-    --muted: #8a8f98;
-    --line: #23252a;
-    --edge: #ffffff0d;
-    --edge-strong: #ffffff14;
-    --accent: #828fff;
-    --button: #e5e5e6;
-    --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    color-scheme: light;
+    --bg-100: #ffffff;
+    --bg-200: #fafafa;
+    --gray-100: #f2f2f2;
+    --gray-200: #ebebeb;
+    --gray-300: #e6e6e6;
+    --gray-alpha-400: #00000014;
+    --gray-800: #7d7d7d;
+    --gray-900: #4d4d4d;
+    --gray-1000: #171717;
+    --focus: #0a72ef;
+    --page-width: 1200px;
+    --page-margin: 24px;
+    --header-height: 64px;
+    --radius: 8px;
+    --radius-sm: 6px;
+    --sans: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif;
   }
 
   * { box-sizing: border-box; }
-
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--body);
-    font: 400 16px/1.65 system-ui, "Noto Sans CJK JP", sans-serif;
+    background: var(--bg-200);
+    color: var(--gray-900);
+    font: 400 16px/1.7 var(--sans);
+    -webkit-font-smoothing: antialiased;
     overflow-wrap: anywhere;
   }
+  h1, h2, h3, h4, p { margin: 0; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
-  a { color: var(--accent); text-underline-offset: .2em; }
-  a:hover { color: var(--ink); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
-  .wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
-  .site-header { border-bottom: 1px solid var(--edge-strong); }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 24px;
-    min-height: 72px;
-    padding-block: 8px;
+  .container {
+    width: 100%;
+    max-width: calc(var(--page-width) + 2 * var(--page-margin));
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
   }
-  .header-inner p { margin: 0; }
-  .header-inner a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 600;
+
+  /* ---------- Header: 64px sticky, same as index ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-height);
+    background: var(--bg-200);
+    box-shadow: 0 1px 0 0 var(--gray-alpha-400);
+  }
+  .site-header__inner { display: flex; align-items: center; gap: 12px; height: 100%; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 8px 8px 0;
+    color: var(--gray-1000);
+    font-size: 15px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
     text-decoration: none;
   }
-  .header-inner a:hover { color: var(--accent); }
-
-  h1, h2, h3, h4 {
-    margin: 0;
-    color: var(--ink);
-    font-weight: 600;
-    line-height: 1.28;
-    letter-spacing: -.022em;
-  }
-  h1 { font-size: clamp(2rem, 5.25vw, 4rem); }
-  h2 { font-size: clamp(1.65rem, 3.4vw, 3rem); }
-  h3 { font-size: clamp(1rem, 1.7vw, 1.25rem); }
-  h4 { font-size: 1.0625rem; }
-
-  .meta, .disclosure {
-    color: var(--muted);
-    font: 400 12px/1.6 var(--mono);
-    text-transform: uppercase;
-  }
-  .buy {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 8px 16px;
-    border-radius: 9999px;
-    background: var(--button);
-    color: var(--paper);
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
+  .brand img { width: 22px; height: auto; }
+  .site-nav { display: flex; align-items: center; height: 100%; }
+  .site-nav a {
+    padding: 6px 8px 6px 12px;
+    color: var(--gray-900);
+    font-size: 14px; line-height: 20px;
+    white-space: nowrap;
     text-decoration: none;
-    transition: background-color 160ms ease;
   }
-  .buy:hover { background-color: #fff; color: var(--paper); }
-
-  .site-footer {
-    border-top: 1px solid var(--line);
-    padding-block: 24px 48px;
-    color: var(--muted);
-    font-size: 13px;
+  .site-nav a:hover { color: var(--gray-1000); }
+  .back { margin-left: auto; }
+  .back a {
+    display: inline-flex; align-items: center;
+    height: 32px; padding: 0 10px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    background: var(--bg-100);
+    color: var(--gray-1000);
+    font-size: 13px; font-weight: 500; white-space: nowrap;
+    text-decoration: none;
+    transition: border-color 150ms;
   }
-  .site-footer p { margin: 0 0 8px; }
-  .site-footer strong { color: var(--ink); }
+  .back a:hover { border-color: #c9c9c9; }
 
-  @media (max-width: 480px) {
-    .header-inner { flex-wrap: wrap; gap: 0 12px; min-height: 64px; }
+  /* ---------- Body column ---------- */
+  .detail-main { max-width: calc(48rem + 2 * var(--page-margin)); }
+  .head { display: flex; flex-direction: column; gap: 16px; margin: 80px 0 40px; }
+  .head .disclosure {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    background: var(--bg-100);
+    color: var(--gray-1000);
+    font-size: 13px; line-height: 20px; font-weight: 500;
+  }
+  .head h1 {
+    color: var(--gray-1000);
+    font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -1.28px;
   }
 
-  .detail main.wrap { max-width: 48rem; }
-  .detail .header-inner .meta a { font: 500 13px/1.6 system-ui, sans-serif; }
-  .head { padding-block: clamp(40px, 7vw, 96px) clamp(32px, 5vw, 64px); }
-  .head .disclosure { margin: 0 0 16px; }
-  .head h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
-
+  /* blocks = cards of the index (white, 1px gray-300, radius 8) */
   .blk {
-    padding: clamp(16px, 4vw, 32px);
-    border: 1px solid var(--edge);
-    border-radius: 8px;
-    background: var(--card);
+    padding: 24px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    background: var(--bg-100);
   }
-  .blk + .blk { margin-top: 16px; }
-  .blk h2 { font-size: clamp(1.25rem, 2.3vw, 1.5rem); }
-  .blk p { margin: 16px 0 0; }
-  .blk .meta { border-top: 1px solid var(--edge-strong); padding-top: 16px; }
-  .detail .site-footer { margin-top: 40px; }
+  .blk + .blk { margin-top: 24px; }
+  .blk h2 {
+    color: var(--gray-1000);
+    font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.4px;
+  }
+  .blk p { margin-top: 12px; font-size: 15px; line-height: 1.8; }
+  .blk p:has(> .buy) { margin-top: 16px; }
+  .blk .meta {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-300);
+    color: var(--gray-1000);
+    font-size: 13px; line-height: 1.5; font-weight: 500; font-variant-numeric: tabular-nums;
+  }
+  .blk a:not(.buy) { color: var(--gray-1000); font-weight: 500; text-underline-offset: .2em; }
+
+  /* primary button (gray-1000 fill, radius 6) */
+  .buy {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 20px;
+    border-radius: var(--radius-sm);
+    background: var(--gray-1000);
+    color: var(--bg-100);
+    font-size: 14px; font-weight: 500; text-align: center;
+    text-decoration: none;
+    transition: background-color 150ms;
+  }
+  .buy:hover { background: #383838; color: var(--bg-100); }
+
+  .site-footer { margin-top: 64px; padding: 32px 0 48px; border-top: 1px solid var(--gray-300); background: var(--bg-100); }
+  .site-footer p { font-size: 13px; line-height: 1.7; color: var(--gray-900); }
+  .site-footer p + p { margin-top: 4px; }
+  .site-footer strong { color: var(--gray-1000); }
+
+  @media (max-width: 960px) {
+    .site-nav { display: none; }
+  }
+  @media (max-width: 600px) {
+    :root { --page-margin: 16px; }
+    .brand { font-size: 14px; }
+    .back a { font-size: 12px; padding: 0 8px; }
+    .head { margin: 48px 0 32px; }
+    .head h1 { font-size: 26px; line-height: 34px; letter-spacing: -.8px; }
+    .blk { padding: 20px 16px; }
+    .blk + .blk { margin-top: 16px; }
+    .buy { width: 100%; }
+    .site-footer { margin-top: 48px; }
+  }
 </style>
 <link rel="stylesheet" href="motion.css">
 </head>
 <body class="detail">
 <header class="site-header">
-  <div class="wrap header-inner">
-    <p><a href="index.html">あおあしのBrain教材ナビ</a></p>
-    <p class="meta"><a href="index.html#list">一覧へ戻る</a></p>
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html"><img src="aoashi-icon-goma-transparent.png" alt="" width="28" height="36">あおあしのBrain教材ナビ</a>
+    <nav class="site-nav" aria-label="場面から選ぶ（ヘッダー）">
+        <a href="index.html#shelf-d">D. 事務と経理の詰まり</a>
+        <a href="index.html#shelf-a">A. AIとnoteの詰まり</a>
+        <a href="index.html#shelf-b">B. 発信を収益に変える詰まり</a>
+        <a href="index.html#shelf-c">C. 占いの詰まり</a>
+    </nav>
+    <p class="back"><a href="index.html#list">一覧へ戻る</a></p>
   </div>
 </header>
-<main class="wrap" data-detail="8" data-product-id="8">
+<main class="container detail-main" data-detail="8" data-product-id="8">
   <div class="head">
     <p class="disclosure">※アフィリエイトリンクを含みます</p>
     <h1 data-field="title">note×Claude Code全自動マネタイズ</h1>
@@ -174,12 +218,14 @@
     <p>サポートや返金保証の対象条件が、買う価格帯や購入時点で変わる場合があることも確認してください。教材によっては、先行価格と通常価格、販売部数の段階などで、個別サポートや返金保証が付くかどうかや、その対象になる条件が異なる場合があります。今表示されている価格で買った場合に自分が対象になるかを、買う前に販売ページで確認してください。</p>
     <p>紹介する教材は未購入です。合わないと思ったら、買わずに一覧へ戻って別の詰まりから選び直せます。</p>
   </section>
-<footer class="site-footer">
-  <p><strong>俺の紹介で売れた実績は、まだ0件だ。</strong></p>
-  <p>価格・評価・レビュー件数はBrain各商品ページの表示（2026年11月24日確認）。</p>
-  <p>運営：あおあし｜Brain公式サイトではありません｜収益を保証するものではありません</p>
-</footer>
 </main>
+<footer class="site-footer">
+  <div class="container detail-main">
+    <p><strong>俺の紹介で売れた実績は、まだ0件だ。</strong></p>
+    <p>価格・評価・レビュー件数はBrain各商品ページの表示（2026年11月24日確認）。</p>
+    <p>運営：あおあし｜Brain公式サイトではありません｜収益を保証するものではありません</p>
+  </div>
+</footer>
 <script src="motion.js"></script>
 </body>
 </html>
