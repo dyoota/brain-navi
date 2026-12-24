@@ -380,6 +380,22 @@
 
 </style>
 <link rel="stylesheet" href="motion.css">
+<!-- Google Analytics（教材ナビ到達・Brain送客クリック計測） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ED2CZMLZZP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ED2CZMLZZP');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href*="brain-market.com"]');
+    if (!a || typeof gtag !== 'function') return;
+    gtag('event', 'brain_outbound_click', {
+      link_url: a.href,
+      page_path: location.pathname
+    });
+  });
+</script>
 </head>
 <body>
 <a class="skip" href="#list">教材一覧へ</a>
