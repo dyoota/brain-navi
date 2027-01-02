@@ -123,6 +123,23 @@
     color: var(--gray-1000); font-size: 14px; white-space: nowrap;
   }
 
+  .quick { margin-bottom: var(--gap); font-size: 14px; }
+  .quick h2 { color: var(--gray-1000); font-size: 20px; line-height: 1.4; }
+  .quick p { margin: 8px 0 16px; }
+  .quick ul { padding: 0; list-style: none; }
+  .quick li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px var(--gap);
+    padding: 12px 0;
+    border-top: 1px solid var(--gray-300);
+  }
+  .quick a { color: var(--gray-1000); text-decoration: underline; text-underline-offset: 3px; }
+  .quick a:hover { color: var(--focus); }
+  @media (max-width: 56rem) {
+    .quick li { grid-template-columns: 1fr; }
+  }
+
   /* ---------- Gallery: container grid 1 / @lg 2 / @4xl 3 / @6xl 4 cols, gap 40 ---------- */
   .gallery {
     display: grid;
@@ -380,22 +397,6 @@
 
 </style>
 <link rel="stylesheet" href="motion.css">
-<!-- Google Analytics（教材ナビ到達・Brain送客クリック計測） -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ED2CZMLZZP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-ED2CZMLZZP');
-  document.addEventListener('click', function(e){
-    var a = e.target.closest('a[href*="brain-market.com"]');
-    if (!a || typeof gtag !== 'function') return;
-    gtag('event', 'brain_outbound_click', {
-      link_url: a.href,
-      page_path: location.pathname
-    });
-  });
-</script>
 </head>
 <body>
 <a class="skip" href="#list">教材一覧へ</a>
@@ -436,6 +437,25 @@
         <li><a href="#shelf-c">C. 占いの詰まり</a></li>
       </ul>
     </nav>
+
+    <section class="quick" aria-labelledby="quick-title">
+      <h2 id="quick-title">早見表。自分の詰まりに近い行を1つだけ見てください。</h2>
+      <p>棚を全部読まなくて大丈夫です。近い行の教材名を押すと、その教材の「買う前に確認すること」まで進めます。価格は参考表示で、最終確認はBrainの販売ページです。</p>
+      <ul role="list">
+        <li><span>申請した経費が支払われたか追えない。小口現金の残高が合わない</span><a href="detail-13.html">申請・承認・支払いの状態と小口現金の実査まで1冊で回るExcel</a></li>
+        <li><span>領収書と請求書の転記に追われて、税区分や科目で毎回止まる</span><a href="detail-14.html">AI×経理：領収書・請求書の手入力を「読む・表にする」までAIに任せる方法</a></li>
+        <li><span>月末にレシートの山が残って、転記で二重に入れてしまう</span><a href="detail-15.html">レシートも請求書も、フォルダに入れるだけ。AIが読んでスプレッドシートに書くGAS</a></li>
+        <li><span>AIエージェントの名前は聞くけど、難しそうで後回しにしている（Antigravity）</span><a href="detail-9.html">note×Antigravity全自動マネタイズ</a></li>
+        <li><span>AIエージェントの名前は聞くけど、難しそうで後回しにしている（Claude Code）</span><a href="detail-8.html">note×Claude Code全自動マネタイズ</a></li>
+        <li><span>ノウハウを買ってはフォルダで眠らせる。買ったのに稼げないが続く</span><a href="detail-10.html">Claude Code＆Codex×コンテンツ制作の設計図</a></li>
+        <li><span>何を発信すればいいか決まらない。コンセプトが分からず手が止まる</span><a href="detail-11.html">コンセプトメーカー</a></li>
+        <li><span>残業が多くて、副業の前に日常の仕事が回っていない</span><a href="detail-12.html">Googleアカウント1つで「AI社員」を雇う教科書</a></li>
+        <li><span>Threadsもnoteも始めたのに、売れる流れが作れていない</span><a href="detail-5.html">ゼロから始めるThreads×note</a></li>
+        <li><span>インスタを本気で収益化したい。1年続けられる</span><a href="detail-3.html">Instagram運用の教科書</a></li>
+        <li><span>ココナラで安く買い叩かれて疲れている</span><a href="detail-2.html">インスタ占いの全て</a></li>
+        <li><span>鑑定の勉強に時間が取れない。鑑定そのものに時間がかかる</span><a href="detail-7.html">シャドウAIタロット鑑定自動化パッケージ</a></li>
+      </ul>
+    </section>
 
     <div class="gallery" id="list">
       <aside class="filters" aria-label="場面から選ぶ">
